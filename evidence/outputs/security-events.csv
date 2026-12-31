@@ -1,0 +1,5 @@
+server_date,server_time,event_id,audit_result,subject_account,target_account,activity,provenance
+2026-12-28,16:07:45,4724,Audit Success,labadmin,edavis,password reset,Operator transcribed Event Viewer
+2026-12-28,17:07:45,4724,Audit Success,labadmin,smiller,password reset,Operator transcribed Event Viewer
+2026-12-28,17:10:45,4725,not reported,not reported,jwilson,account disabled,Event ID mapped from investigation order
+2026-12-28,17:11:13,4722,not reported,not reported,jwilson,account enabled,Event ID mapped from investigation order

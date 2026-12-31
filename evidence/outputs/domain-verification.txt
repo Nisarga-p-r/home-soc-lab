@@ -1,0 +1,23 @@
+Recorded PowerShell output supplied by the lab operator, December 28, 2026.
+Duplicate Get-ADDomain output omitted; formatting preserved in substance.
+
+PS C:\Windows\system32> whoami
+corp\labadmin
+
+PS C:\Windows\system32> Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode
+DNSRoot           NetBIOSName        DomainMode
+-------           -----------        ----------
+corp.example.test CORP        Windows2025Domain
+
+PS C:\Windows\system32> Get-Service NTDS,DNS,Netlogon,KDC
+Status   Name               DisplayName
+------   ----               -----------
+Running  DNS                DNS Server
+Running  KDC                Kerberos Key Distribution Center
+Running  Netlogon           Netlogon
+Running  NTDS               Active Directory Domain Services
+
+PS C:\Windows\system32> Get-ADDomainController -Filter * | Select-Object HostName, IPv4Address, IsGlobalCatalog
+HostName               IPv4Address IsGlobalCatalog
+--------               ----------- ---------------
+DC01.corp.example.test 10.0.0.4               True
