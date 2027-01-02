@@ -1,73 +1,33 @@
-# Azure Active Directory & Security Lab
+# Cybersecurity Portfolio | Nisarga Padavapura Raju
 
-**Hands-on identity administration, cloud networking, endpoint policy and security auditing | December 26–30, 2026**
+Hands-on security labs and investigations spanning network analysis, identity security, detection engineering, automation and cloud security. Each completed project documents the environment, implementation, observed results, troubleshooting and supporting evidence.
 
-This lab models a small fictional enterprise on Microsoft Azure. Two private Windows Server 2025 virtual machines form an Active Directory environment with centralized identity management, DNS, department-level policy and role-based file access. It was built and tested as a personal learning project, not a production deployment.
+## Completed projects
 
-## Architecture
-
-```mermaid
-flowchart LR
-    M["MacBook / browser"] -->|"HTTPS"| B["Azure Bastion Developer"]
-    subgraph V["East US 2 • vnet-ad-lab-eastus2 • 10.0.0.0/16"]
-      subgraph S["default subnet • 10.0.0.0/24"]
-        D["DC01 • 10.0.0.4 (static)<br/>AD DS / DNS / Kerberos"]
-        C["CLIENT01 • 10.0.0.5<br/>Windows domain member"]
-        C <-->|"DNS / LDAP / Kerberos / Group Policy"| D
-      end
-    end
-    B -->|"Private RDP"| D
-    B -->|"Private RDP"| C
-```
-
-| Component | Configuration |
-|---|---|
-| Resource group | rg-ad-security-lab |
-| Domain / NetBIOS | corp.example.test / CORP |
-| DC01 | Windows Server 2025 Datacenter: Azure Edition; Standard_F2as_v6, 2 vCPU / 8 GiB |
-| CLIENT01 | Windows Server 2025 domain member; Standard_D2ls_v5, 2 vCPU / 4 GiB |
-| Network | 10.0.0.0/16 VNet; 10.0.0.0/24 subnet; no VM public IPs |
-| Secure administration | Bastion Developer; static private IP for DC01 |
-| Lifecycle | Both VMs stopped/deallocated after testing (operator confirmation) |
-
-## Results
-
-| Test | Outcome | Evidence |
+| Project | Focus | Evidence and deliverables |
 |---|---|---|
-| AD DS and DNS | Installed; domain, GC and four essential services verified | [Dashboard](evidence/screenshots/ad-ds-dns-dashboard.webp), [PowerShell transcript](evidence/outputs/domain-verification.txt) |
-| DNS and service discovery | CLIENT01 resolves domain to 10.0.0.4; LDAP SRV port 389 | [Screenshot](evidence/screenshots/client-dns-discovery.webp) |
-| Domain membership | PartOfDomain and secure channel both reported True | [Join troubleshooting](evidence/screenshots/domain-already-joined.webp), [validation notes](evidence/validation.md) |
-| Identity administration | 7 custom OUs, 4 fictional employees, 4 role groups | [Directory structure and commands](docs/implementation.md) |
-| Security auditing | 4724 password reset; 4725 disable; 4722 enable | [Audit investigation](docs/security-investigation.md), [event observations](evidence/outputs/security-events.csv) |
-| Group Policy | Finance restriction applied to James; Alex could open Control Panel | [Validation notes](evidence/validation.md) |
-| NTFS access control | Finance user allowed; IT user denied | [Validation notes](evidence/validation.md) |
-| Cloud troubleshooting | SKU constraints investigated via Azure CLI; viable VM recommendation used | [Troubleshooting](docs/troubleshooting.md), [CLI output](evidence/outputs/azure-sku-query.txt) |
+| [01 — Network Traffic Analysis & Security Investigation](01-network-traffic-analysis/README.md) | DNS, TCP, TLS, HTTP/ICMP, Wireshark, controlled localhost reconnaissance | [Analyst report](01-network-traffic-analysis/reports/incident-report.md) · [Test script](01-network-traffic-analysis/scripts/loopback_recon_test.py) · [Packet evidence](01-network-traffic-analysis/screenshots/loopback-reconnaissance.webp) |
+| [02 — Azure Active Directory & Security Lab](02-active-directory-security/README.md) | Azure networking, Windows Server, AD DS, DNS, Group Policy, NTFS, Windows event auditing | [Implementation runbook](02-active-directory-security/docs/implementation.md) · [Security investigation](02-active-directory-security/docs/security-investigation.md) · [Validation register](02-active-directory-security/evidence/validation.md) · [Troubleshooting](02-active-directory-security/docs/troubleshooting.md) |
 
-## Evidence highlights
+### Selected technical findings
 
-**Installed server roles.** AD DS and DNS appear in Server Manager. The local server also displayed seven service alerts; this is not a clean bill of health for every Windows service.
-
-![AD DS and DNS installed](evidence/screenshots/ad-ds-dns-dashboard.webp)
-
-**Client DNS discovery.** CLIENT01 used DC01 as its resolver and found the LDAP SRV record.
-
-![Client network and DNS evidence](evidence/screenshots/client-dns-discovery.webp)
-
-**Domain join troubleshooting.** Re-running Add-Computer returned AddComputerToSameDomain; subsequent operator-run checks confirmed membership and the secure channel.
-
-![Computer already in domain](evidence/screenshots/domain-already-joined.webp)
-
-## Technical documentation
-
-- [Implementation runbook](docs/implementation.md) — setup, identities, policy and ACL procedures.
-- [Security investigation report](docs/security-investigation.md) — simulated help desk tickets, event correlation and findings.
-- [Troubleshooting log](docs/troubleshooting.md) — regional/SKU restrictions, role reboot, DNS and Bastion.
-- [Evidence and validation register](evidence/validation.md) — distinguishes captured screenshots, pasted output and operator-confirmed tests.
-
-## Scope and security
-
-The lab uses fictional accounts and a reserved test-domain name. No passwords, Azure subscription IDs, live session URLs, personal email addresses or real business documents are included. Screenshots are cropped/redacted copies of the actual supplied captures, not simulated images. Some tests were recorded from operator confirmations rather than screenshots to conserve local storage. No claim is made that this single-DC training design provides production availability, complete endpoint hardening or a fully deployed SIEM.
+- **Network analysis:** identified DNS query/response and TCP handshake frames, distinguished the actual TLS SNI from the intended test request, and captured six initial SYN packets targeting six localhost ports over 0.532230 seconds.
+- **Identity security:** deployed a private Azure domain controller and domain member, verified AD DS and DNS services, domain discovery and account-management audit events; tested department-scoped policy and file access with fictional accounts. The evidence register distinguishes recorded observations from operator-confirmed tests.
 
 ## Skills demonstrated
 
-Azure virtual networking, Windows Server administration, AD DS, DNS/SRV discovery, PowerShell, organizational units, group membership, account lifecycle, Group Policy, NTFS ACLs, Windows Security event investigation and systematic troubleshooting.
+| Area | Technologies and methods |
+|---|---|
+| Network security | Wireshark, TCP/IP, DNS, TLS, HTTP, ICMP, packet analysis |
+| Identity and endpoint security | Active Directory, Windows Server, role-based groups, Group Policy, NTFS access control |
+| Cloud infrastructure | Azure virtual networking, private IPs, DNS, Bastion, VM administration |
+| Security operations | Windows Security event investigation, evidence correlation, troubleshooting and incident reporting |
+| Scripting and tooling | PowerShell, Terminal, Python (bounded localhost test), GitHub |
+
+## Portfolio progress
+
+**2 completed projects.** Upcoming work will add SIEM and detection engineering, Linux security, Python automation, application security, cloud security, forensics and an integrated capstone. Planned work is not presented as completed experience.
+
+## Evidence and scope
+
+These are personal, guided hands-on learning labs conducted in authorized environments; they are not production deployments or claims of professional incident response. Screenshots and transcribed outputs reflect actual observations. Tests without retained raw evidence are labeled accordingly in each project. Credentials, private live captures, personal identifiers and session URLs are excluded.

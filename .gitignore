@@ -1,0 +1,12 @@
+# Local artifacts and secrets
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pcap
+*.pcapng
+*.cap
+captures/
+__pycache__/
+*.pyc
+.venv/

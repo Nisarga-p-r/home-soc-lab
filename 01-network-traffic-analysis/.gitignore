@@ -1,0 +1,8 @@
+.DS_Store
+captures/
+*.pcap
+*.pcapng
+*.cap
+.env
+__pycache__/
+*.pyc
